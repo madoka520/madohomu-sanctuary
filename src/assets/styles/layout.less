@@ -1,7 +1,14 @@
-/* 全局禁用手型光标: cursor:auto 按掉浏览器给 <a>/<button> 的默认手型,
-   文本输入处仍给 I 型光标; 特殊光标(图片拖拽 grab / 禁用态 not-allowed)是类选择器, 优先级更高不受影响 */
+/* 全局禁用手型光标: 所有元素一律箭头, 压掉浏览器给 <a>/<button> 的默认手型
+   (网页自己的样式哪怕写成 * 也整体优先于浏览器默认样式表, 优先级只在同来源内比较);
+   特殊光标(图片拖拽 grab / 禁用态 not-allowed)是类选择器, 优先级更高不受影响 */
 * {
-  cursor: auto;
+  cursor: default;
+}
+
+/* 文本输入框内保留 I 型光标; checkbox / range / file 保持箭头 */
+input:not([type='checkbox']):not([type='range']):not([type='file']),
+[contenteditable='true'] {
+  cursor: text;
 }
 
 .flex {
